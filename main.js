@@ -17,7 +17,14 @@ function selectProject(name) {
     preview.hidden = preview.dataset.preview !== name;
   });
 
-  const filename = name === "about" ? "about.txt" : name === "contact" ? "contact.txt" : `${name}-gpt`;
+  const filenames = {
+    othello: "othello-gpt",
+    addition: "addition-gpt",
+    funk: "funk",
+    about: "about.txt",
+    contact: "contact.txt",
+  };
+  const filename = filenames[name];
   previewPath.textContent = `~/jellybytes/experiments/${filename}`;
   status.textContent = `${filename} selected · ready to inspect`;
 }
